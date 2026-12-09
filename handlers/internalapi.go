@@ -104,14 +104,14 @@ func apiListUsers(s *service.Service, w http.ResponseWriter, r *http.Request) ht
 				convertedUsers[indices[user.KTHID]] = convert(user, pictures[user.KTHID])
 			}
 		}
-		return httputil.JSON(users)
+		return httputil.JSON(convertedUsers)
 	case "map":
 		convertedUsers := map[string]User{}
 		for _, user := range users {
 			convertedUsers[user.KTHID] = convert(user, pictures[user.KTHID])
 		}
 
-		return httputil.JSON(users)
+		return httputil.JSON(convertedUsers)
 	default:
 		return httputil.BadRequest("Unknown or no data format requested")
 	}
